@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Judah's Games</title>
+<meta name="description" content="Free games made by Judah and his dad. Pick one and play.">
+<meta name="theme-color" content="#FFD23F">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Judah's Games">
+<meta property="og:description" content="Free games made by Judah and his dad. Pick one and play.">
+<meta property="og:url" content="https://judahgames.com/">
+<meta property="og:image" content="https://judahgames.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:"Titan One";
+  src:url("assets/fonts/titan-one.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+:root{
+  --sun:#FFD23F;      /* the page */
+  --ink:#1E1640;      /* outlines and words */
+  --paper:#FFFDF5;    /* the Play button */
+  --display:"Titan One","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --body:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --edge:4px;
+  --drop:8px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--sun);color:var(--ink);
+  font-family:var(--body);font-size:1.0625rem;line-height:1.4;
+  padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+}
+.page{max-width:1180px;margin:0 auto}
+
+/* ---------- the name on the door ---------- */
+.top{padding:6px 2px 0}
+.top h1{
+  margin:0;font-family:var(--display);font-weight:400;
+  font-size:clamp(2.2rem,11.6vw,6.25rem);line-height:.98;letter-spacing:-.01em;
+  white-space:nowrap;
+}
+.top p{margin:.5rem 0 0;font-weight:600;font-size:clamp(1.02rem,2.2vw,1.3rem)}
+.top p span{display:inline-block}
+
+/* ---------- three worlds ---------- */
+.worlds{display:grid;gap:34px;margin:46px 0 0;padding:0;list-style:none}
+.worlds li{display:grid}
+.world{
+  position:relative;display:block;color:inherit;text-decoration:none;
+  border:var(--edge) solid var(--ink);border-radius:28px;
+  box-shadow:0 var(--drop) 0 var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.world:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+.world:focus-visible{outline:5px solid #fff;outline-offset:5px}
+@media (hover:hover){
+  .world:hover{transform:translateY(-3px);box-shadow:0 calc(var(--drop) + 3px) 0 var(--ink)}
+  .world:hover:active{transform:translateY(6px);box-shadow:0 2px 0 var(--ink)}
+}
+
+/* sky: where the monsters stand. They may poke out of the top, never the sides or bottom. */
+.sky{
+  position:relative;display:block;aspect-ratio:3/1;
+  border-radius:23px 23px 0 0;
+  clip-path:inset(-240px 0 0 0);
+}
+.cast{position:absolute;left:0;right:0;bottom:-7px;display:flex;justify-content:center;align-items:flex-end}
+.cast img{display:block;width:34%;height:auto;margin:0 -5%;animation:pop-up .7s cubic-bezier(.2,1.35,.45,1) both}
+.cast img.lead{width:50%;z-index:1}
+.cast img:nth-child(1){animation-delay:calc(var(--i)*.14s + .16s)}
+.cast img:nth-child(2){animation-delay:calc(var(--i)*.14s + .05s)}
+.cast img:nth-child(3){animation-delay:calc(var(--i)*.14s + .26s)}
+@keyframes pop-up{from{transform:translateY(112%)}to{transform:none}}
+
+/* ground: the words are written on it */
+.ground{
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:"name play" "pitch pitch";
+  align-items:center;gap:7px 14px;
+  padding:14px 16px 16px 18px;border-radius:0 0 23px 23px;
+}
+.name{grid-area:name;display:block;font-family:var(--display);font-size:clamp(1.42rem,6.3vw,1.9rem);line-height:1.04;text-wrap:balance}
+.pitch{grid-area:pitch;display:block;font-weight:600;font-size:1rem;line-height:1.3}
+.play{
+  grid-area:play;
+  font-family:var(--display);font-size:1.3rem;line-height:1;color:var(--ink);
+  background:var(--paper);border:3px solid var(--ink);border-radius:999px;
+  padding:.62em 1.05em .66em;box-shadow:0 4px 0 var(--ink);white-space:nowrap;
+}
+
+/* Judah's Monster Hunt: blue sky, blocky grass */
+.world--hunt .sky{background:linear-gradient(#68C1FF,#B9E6FF)}
+.world--hunt .ground{
+  color:#fff;border-top:9px solid #63CC4E;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 26px,transparent 26px 52px),#23823B;
+}
+/* Monster Scavenger Hunt: night-time bedroom, wooden floor */
+.world--seek .sky{
+  background:
+    radial-gradient(circle at 12% 30%,#FFE28A 0 2.5px,transparent 3px),
+    radial-gradient(circle at 24% 62%,#FFE28A 0 2px,transparent 2.5px),
+    radial-gradient(circle at 80% 22%,#FFE28A 0 2.5px,transparent 3px),
+    radial-gradient(circle at 91% 58%,#FFE28A 0 2px,transparent 2.5px),
+    radial-gradient(circle at 68% 12%,#FFE28A 0 1.5px,transparent 2px),
+    radial-gradient(circle at 5% 78%,#FFE28A 0 1.5px,transparent 2px),
+    linear-gradient(#2C3A7D,#3A4A9C);
+}
+.world--seek .ground{
+  color:#FFF3D6;border-top:9px solid #A8744A;
+  background:repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.2) 62px 64px),#6C4732;
+}
+/* Monster Brawl: dark arena, hot floor line */
+.world--brawl .sky{
+  background:
+    radial-gradient(ellipse 60% 95% at 50% 100%,rgba(255,138,31,.5),transparent 70%),
+    #0B1020;
+}
+.world--brawl .ground{color:#DDE3FF;border-top:5px solid #FF8A1F;background:#151B33}
+.world--brawl .name{color:#FF9A3D}
+.world--brawl .play{box-shadow:0 4px 0 #FF8A1F}
+
+.foot{margin:44px 2px 0;font-weight:600;font-size:.95rem}
+
+/* ---------- wider screens: the worlds stand side by side ---------- */
+@media (min-width:560px) and (max-width:999.98px){
+  .page{max-width:640px}
+  .top h1{font-size:5rem}
+  .worlds{gap:40px;margin-top:58px}
+  .name{font-size:2.1rem}
+  .pitch{font-size:1.12rem}
+  .play{font-size:1.5rem}
+  .ground{padding:18px 22px 20px 24px}
+}
+@media (min-width:1000px){
+  body{padding-top:34px}
+  .top h1{font-size:clamp(4.5rem,8.4vw,6.25rem)}
+  .worlds{grid-template-columns:repeat(3,1fr);gap:26px;margin-top:84px}
+  .sky{aspect-ratio:2/1}
+  .cast img{width:40%;margin:0 -8%}
+  .cast img.lead{width:60%}
+  .world{display:grid;grid-template-rows:auto 1fr}
+  .ground{grid-template-columns:1fr;grid-template-areas:"name" "pitch" "play";grid-template-rows:auto auto 1fr;gap:8px;padding:18px 20px 22px}
+  .name{font-size:clamp(1.5rem,2.6vw,2.05rem)}
+  .pitch{font-size:1.06rem}
+  .play{justify-self:start;align-self:end;margin-top:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .cast img{animation:none}
+  .world{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <h1>Judah's Games</h1>
+    <p><span>Free games made by Judah and his dad.</span> <span>Pick one and play.</span></p>
+  </header>
+
+  <main>
+    <ul class="worlds">
+      <li>
+        <a class="world world--hunt" href="monster-hunt/" style="--i:0">
+          <span class="sky"><span class="cast">
+            <img src="assets/art/hunt-wizard.webp" alt="" width="212" height="237">
+            <img class="lead" src="assets/art/hunt-king.webp" alt="" width="193" height="176">
+            <img src="assets/art/hunt-grin.webp" alt="" width="177" height="176">
+          </span></span>
+          <span class="ground">
+            <span class="name">Judah's Monster Hunt</span>
+            <span class="play">Play</span>
+            <span class="pitch">Hunt monsters. Beat the king.</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="world world--seek" href="scavenger-hunt/" style="--i:1">
+          <span class="sky"><span class="cast">
+            <img src="assets/art/sticker-flower.webp" alt="" width="288" height="224">
+            <img class="lead" src="assets/art/sticker-bees.webp" alt="" width="288" height="227">
+            <img src="assets/art/sticker-blaster.webp" alt="" width="288" height="216">
+          </span></span>
+          <span class="ground">
+            <span class="name">Monster Scavenger Hunt</span>
+            <span class="play">Play</span>
+            <span class="pitch">Find 12 hidden monster stickers.</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="world world--brawl" href="monster-brawl/" style="--i:2">
+          <span class="sky"><span class="cast">
+            <img src="monster-brawl/peepers.webp" alt="" width="420" height="370">
+            <img class="lead" src="monster-brawl/chompers.webp" alt="" width="420" height="348">
+            <img src="monster-brawl/voltwheel.webp" alt="" width="420" height="352">
+          </span></span>
+          <span class="ground">
+            <span class="name">Monster Brawl</span>
+            <span class="play">Play</span>
+            <span class="pitch">Pick a monster and fight.</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="foot">Made by Judah and his dad.</footer>
+</div>
+</body>
+</html>

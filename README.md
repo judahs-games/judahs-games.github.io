@@ -1,2 +1,27 @@
-# judahs-games.github.io
-The Judah's Games website. Free games made by Judah and his dad.
+# Judah's Games
+
+The website at [judahgames.com](https://judahgames.com): free games made by Judah and his dad.
+
+## What is here
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The home page with one tile per game |
+| `monster-hunt/` | Judah's Monster Hunt |
+| `scavenger-hunt/` | Monster Scavenger Hunt |
+| `monster-brawl/` | Monster Brawl |
+| `assets/` | Home page art, icons and the Titan One font |
+| `404.html` | The page people see for a wrong address |
+| `CNAME` | Tells GitHub Pages the site lives at judahgames.com |
+
+## How the site is published
+
+GitHub Pages serves the `main` branch. Anything pushed to `main` is live a minute or two later.
+
+## How to add a game
+
+1. Make a new folder named for the game, with the game's page saved as `index.html` inside it. Put any pictures the game needs in the same folder.
+2. Copy one of the three `<li>` blocks in `index.html`, point its link at the new folder, and change the name, the one line about the game and the three pictures.
+3. Push to `main`.
+
+Each game saves its progress in the browser under its own key, so give a new game a new key.

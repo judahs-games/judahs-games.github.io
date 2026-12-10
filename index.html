@@ -51,7 +51,7 @@ body{
 .top p{margin:.5rem 0 0;font-weight:600;font-size:clamp(1.02rem,2.2vw,1.3rem)}
 .top p span{display:inline-block}
 
-/* ---------- three worlds ---------- */
+/* ---------- the worlds, one per game ---------- */
 .worlds{display:grid;gap:34px;margin:46px 0 0;padding:0;list-style:none}
 .worlds li{display:grid}
 .world{
@@ -127,6 +127,19 @@ body{
 .world--brawl .ground{color:#DDE3FF;border-top:5px solid #FF8A1F;background:#151B33}
 .world--brawl .name{color:#FF9A3D}
 .world--brawl .play{box-shadow:0 4px 0 #FF8A1F}
+/* Run Away: block city at sunset, a road to run down */
+.world--run .sky{
+  background:
+    linear-gradient(#3D5A80,#3D5A80) 6% 100%/11% 62% no-repeat,
+    linear-gradient(#5B6B8A,#5B6B8A) 19% 100%/9% 84% no-repeat,
+    linear-gradient(#8A5B5B,#8A5B5B) 82% 100%/10% 74% no-repeat,
+    linear-gradient(#4A7A6A,#4A7A6A) 94% 100%/9% 50% no-repeat,
+    linear-gradient(#FF9D5C,#FFD9A0);
+}
+.world--run .ground{
+  color:#fff;border-top:9px solid #FFD23F;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 26px,transparent 26px 52px),#464850;
+}
 
 .foot{margin:44px 2px 0;font-weight:600;font-size:.95rem}
 
@@ -143,13 +156,13 @@ body{
 @media (min-width:1000px){
   body{padding-top:34px}
   .top h1{font-size:clamp(4.5rem,8.4vw,6.25rem)}
-  .worlds{grid-template-columns:repeat(3,1fr);gap:26px;margin-top:84px}
+  .worlds{grid-template-columns:repeat(4,1fr);gap:20px;margin-top:84px}
   .sky{aspect-ratio:2/1}
   .cast img{width:40%;margin:0 -8%}
   .cast img.lead{width:60%}
   .world{display:grid;grid-template-rows:auto 1fr}
   .ground{grid-template-columns:1fr;grid-template-areas:"name" "pitch" "play";grid-template-rows:auto auto 1fr;gap:8px;padding:18px 20px 22px}
-  .name{font-size:clamp(1.5rem,2.6vw,2.05rem)}
+  .name{font-size:clamp(1.4rem,2.1vw,1.7rem)}
   .pitch{font-size:1.06rem}
   .play{justify-self:start;align-self:end;margin-top:12px}
 }
@@ -208,6 +221,20 @@ body{
             <span class="name">Monster Brawl</span>
             <span class="play">Play</span>
             <span class="pitch">Pick a monster and fight.</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="world world--run" href="run-away/" style="--i:3">
+          <span class="sky"><span class="cast">
+            <img src="run-away/tile-magno.webp" alt="" width="420" height="368">
+            <img class="lead" src="run-away/tile-rune.webp" alt="" width="420" height="348">
+            <img src="run-away/tile-chomp.webp" alt="" width="420" height="484">
+          </span></span>
+          <span class="ground">
+            <span class="name">Run Away</span>
+            <span class="play">Play</span>
+            <span class="pitch">Pick a monster. Smash everything.</span>
           </span>
         </a>
       </li>
